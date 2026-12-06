@@ -1,0 +1,2824 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>index</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    :root {
+      --bg: #020607;
+      --panel: #061012;
+      --cyan: #00fff0;
+      --cyan2: #08bdbd;
+      --dim: #075b60;
+      --line: #0a4146;
+      --text: #bafcf7;
+      --muted: #5d9999;
+      --white: #dff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: #010304;
+      color: var(--text);
+      font-family: "Courier New", monospace;
+      overflow-x: hidden;
+    }
+
+
+    /* ================= LOADING ================= */
+
+    #loading {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      background: #000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+    }
+
+    .loaderText {
+      color: #397f81;
+      font-size: 25px;
+      letter-spacing: 7px;
+      animation: flicker 2s infinite;
+    }
+
+    .loaderBar {
+      width: 250px;
+      height: 3px;
+      background: #222;
+      margin-top: 20px;
+    }
+
+    .loaderBar div {
+      width: 0;
+      height: 100%;
+      background: #7ebaba;
+      animation: load 6s forwards;
+    }
+
+    @keyframes load {
+      to {
+        width: 100%;
+      }
+    }
+
+    @keyframes flicker {
+
+      0%,
+      18%,
+      22%,
+      63%,
+      64%,
+      65%,
+      100% {
+        opacity: 1;
+      }
+
+      20%,
+      62% {
+        opacity: .2;
+      }
+    }
+
+
+
+    /* LOGIN */
+    #login {
+      position: fixed;
+      inset: 0;
+      z-index: 9998;
+      width: 100%;
+      min-height: 100vh;
+      overflow-y: auto;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      background:
+        radial-gradient(circle at center, rgba(0, 255, 70, .12), transparent 35%), #010201;
+    }
+
+    .login-box {
+      width: min(430px, 94vw);
+      border: 1px solid #061012;
+      padding: 34px;
+      background: rgba(0, 10, 4, .94);
+      box-shadow: 0 0 35px rgba(0, 255, 70, .2), inset 0 0 25px rgba(0, 255, 70, .04);
+      position: relative;
+    }
+
+    .login-box:before,
+    .login-box:after {
+      content: "";
+      position: absolute;
+      width: 35px;
+      height: 35px;
+      border-color: #5d9999;
+    }
+
+    .login-box:before {
+      top: -1px;
+      left: -1px;
+      border-top: 2px solid;
+      border-left: 2px solid;
+    }
+
+    .login-box:after {
+      bottom: -1px;
+      right: -1px;
+      border-bottom: 2px solid;
+      border-right: 2px solid;
+    }
+
+    .login-logo {
+      text-align: center;
+      color: #00fff0;
+      font-weight: 900;
+      letter-spacing: 4px;
+      font-size: 28px;
+      text-shadow: 0 0 14px #5d9999;
+    }
+
+    .login-sub {
+      text-align: center;
+      margin: 10px 0 28px;
+      color: #0a4146;
+      letter-spacing: 2px;
+      font-size: 12px;
+    }
+
+    .field {
+      margin: 14px 0;
+    }
+
+    .field label {
+      display: block;
+      font-size: 11px;
+      color: #0a4146;
+      letter-spacing: 2px;
+      margin-bottom: 7px;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 13px 14px;
+      background: #020703;
+      border: 1px solid #0a4146;
+      color: #0a4146;
+      outline: none;
+    }
+
+    .field input:focus {
+      border-color: #0a4146;
+      box-shadow: 0 0 10px #0a4146;
+    }
+
+    .login-btn {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid #00ff55;
+      background: #00ff4415;
+      color: #00ff55;
+      cursor: pointer;
+      font-weight: bold;
+      letter-spacing: 3px;
+      margin-top: 10px;
+      box-shadow: 0 0 18px rgba(255, 0, 40, .13);
+    }
+
+    .login-btn:hover {
+      background: #00ff555b;
+      box-shadow: 0 0 25px rgba(255, 0, 40, .3);
+    }
+
+    .error {
+      height: 18px;
+      color: #ff3c57;
+      text-align: center;
+      font-size: 12px;
+      margin-top: 12px;
+    }
+
+    .demo-note {
+      text-align: center;
+      color: #0a4146;
+      font-size: 13px;
+      margin-top: 18px;
+    }
+
+    /* LOGOUT BUTTON */
+    .logout {
+      border: 1px solid var(--cyan);
+      background: rgba(0, 255, 240, .05);
+      color: var(--cyan);
+      padding: 10px 16px;
+      font: 700 10px "Courier New", monospace;
+      letter-spacing: 2px;
+      cursor: pointer;
+      box-shadow: 0 0 12px rgba(0, 255, 240, .12);
+      transition: .2s ease;
+    }
+
+    .logout:hover {
+      color: #010607;
+      background: var(--cyan);
+      box-shadow: 0 0 20px rgba(0, 255, 240, .35);
+    }
+
+    .logout:focus-visible {
+      outline: 2px solid #dffffd;
+      outline-offset: 3px;
+    }
+
+    @media(max-width:900px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .hero p {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .core {
+        width: 280px;
+        height: 280px;
+      }
+
+      .grid4,
+      .grid3 {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .dashboard {
+        grid-template-columns: 1fr;
+      }
+
+      .navlinks {
+        display: none;
+      }
+    }
+
+    @media(max-width:560px) {
+
+      .grid4,
+      .grid3,
+      .grid2 {
+        grid-template-columns: 1fr;
+      }
+
+      .core {
+        width: 245px;
+        height: 245px;
+      }
+
+      .core-inner {
+        width: 115px;
+        height: 115px;
+      }
+
+      .number {
+        font-size: 28px;
+      }
+
+      footer {
+        flex-direction: column;
+      }
+    }
+
+    /* ************************ */
+    body:before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 50;
+      background: linear-gradient(rgba(0, 255, 240, .025) 50%, transparent 50%);
+      background-size: 100% 4px;
+    }
+
+    body:after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(circle at 50% 35%, rgba(0, 255, 240, .09), transparent 35%);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1320px, 94%);
+      margin: auto;
+    }
+
+    /* NAV */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(1, 5, 6, .94);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(14px);
+    }
+
+    .nav {
+      height: 65px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      font-size: 25px;
+      gap: 12px;
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+
+    .brandmark {
+      width: 34px;
+      height: 34px;
+      border: 1px solid var(--cyan);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 15px rgba(0, 255, 240, .35);
+      color: var(--cyan);
+    }
+
+    .brand small {
+      display: block;
+      color: #397f81;
+      font-size: 15px;
+      letter-spacing: 1px;
+      margin-top: 3px;
+    }
+
+    .navlinks {
+      display: flex;
+      gap: 25px;
+      font-size: 15px;
+      color: #559b9d;
+    }
+
+    .navlinks a:hover {
+      color: var(--cyan);
+      text-shadow: 0 0 10px var(--cyan)
+    }
+
+    /* HERO */
+    .hero {
+      min-height: 580px;
+      display: grid;
+      grid-template-columns: 1fr 1.35fr 1fr;
+      align-items: center;
+      gap: 20px;
+      padding: 45px 0;
+    }
+
+    .kicker {
+      font-size: 15px;
+      color: var(--cyan);
+      letter-spacing: 2px;
+    }
+
+    h1 {
+      font-size: clamp(42px, 6vw, 80px);
+      line-height: .9;
+      margin: 12px 0;
+      color: #bffffb;
+      letter-spacing: 5px;
+      text-shadow: 0 0 18px rgba(0, 255, 240, .5);
+    }
+
+    .hero h2 {
+      font-size: 15px;
+      color: #7ebaba;
+      letter-spacing: 1px;
+    }
+
+    .hero p {
+      font-size: 11px;
+      line-height: 1.8;
+      color: #527f80;
+      max-width: 420px;
+    }
+
+    .btn {
+      display: inline-block;
+      border: 1px solid var(--cyan);
+      padding: 12px 18px;
+      color: var(--cyan);
+      font-size: 10px;
+      letter-spacing: 1px;
+      margin-top: 12px;
+      box-shadow: inset 0 0 15px rgba(0, 255, 240, .05), 0 0 12px rgba(0, 255, 240, .1);
+    }
+
+    .btn:hover {
+      background: rgba(0, 255, 240, .1);
+      box-shadow: 0 0 18px rgba(0, 255, 240, .3);
+    }
+
+    /* CORE */
+    .core-wrap {
+      display: grid;
+      place-items: center;
+    }
+
+    .core {
+      width: 330px;
+      height: 330px;
+      border-radius: 50%;
+      position: relative;
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(circle, #020707 0 25%, #06393b 26% 27%, #031112 28% 38%, transparent 39%),
+        repeating-conic-gradient(from 0deg, rgba(0, 255, 240, .8) 0 2deg, transparent 2deg 7deg);
+      border: 1px solid #0baeb0;
+      box-shadow: 0 0 30px rgba(0, 255, 240, .15), inset 0 0 45px rgba(0, 255, 240, .08);
+      animation: spin 24s linear infinite;
+    }
+
+    .core:before,
+    .core:after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+    }
+
+    .core:before {
+      inset: 24px;
+      border: 2px solid #079a9b;
+      box-shadow: 0 0 15px rgba(0, 255, 240, .25);
+    }
+
+    .core:after {
+      inset: 58px;
+      border: 1px dashed #168184;
+    }
+
+    .core-inner {
+      width: 145px;
+      height: 145px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      background: radial-gradient(circle, #0b3436, #020707 70%);
+      border: 2px solid var(--cyan);
+      box-shadow: 0 0 28px rgba(0, 255, 240, .35);
+      animation: counter 24s linear infinite;
+    }
+
+    .number {
+      font-size: 36px;
+      color: #cffffb;
+      text-shadow: 0 0 12px var(--cyan);
+    }
+
+    .unit {
+      font-size: 9px;
+      color: #4d999a;
+      display: block;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes counter {
+      to {
+        transform: rotate(-360deg);
+      }
+    }
+
+    /* PANELS */
+    .section {
+      padding: 32px 0;
+      border-top: 1px solid #062b2e;
+    }
+
+    .title {
+      color: var(--cyan);
+      font-size: 11px;
+      letter-spacing: 2px;
+      margin-bottom: 16px;
+      text-transform: uppercase;
+    }
+
+    .grid4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .grid3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .grid2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .panel {
+      background: linear-gradient(145deg, #061113, #020506);
+      border: 1px solid #0a4145;
+      padding: 18px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .panel:before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 55px;
+      height: 1px;
+      background: var(--cyan);
+      box-shadow: 0 0 9px var(--cyan);
+    }
+
+    .card h3 {
+      font-size: 11px;
+      color: #a8e9e6;
+      letter-spacing: 1px;
+      margin: 0 0 9px;
+    }
+
+    .card p {
+      font-size: 9px;
+      color: #4f8283;
+      line-height: 1.7;
+      margin: 0;
+    }
+
+    .icon {
+      width: 32px;
+      height: 32px;
+      border: 1px solid #087e80;
+      color: var(--cyan);
+      display: grid;
+      place-items: center;
+      margin-bottom: 12px;
+      box-shadow: 0 0 8px rgba(0, 255, 240, .08);
+    }
+
+
+    .agents-heading {
+      display: grid;
+      grid-template-columns: minmax(64px, .7fr) minmax(100px, .9fr) minmax(64px, .9fr) minmax(100px, 1.2fr) minmax(100px, 1.1fr);
+      align-items: center;
+      gap: 12px;
+      padding: 0 0 12px;
+      color: var(--cyan);
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      border-bottom: 1px solid #0b4245;
+    }
+
+    .agents-heading .title {
+      margin-bottom: 12px;
+    }
+
+    .agents-heading .agent-mission,
+    .agents-heading .agents-status {
+      text-align: left;
+    }
+
+
+    .agents-count {
+      color: #397f81;
+      font-size: 11px;
+      white-space: nowrap;
+      margin-bottom: 12px;
+    }
+
+    .agent-row {
+      display: grid;
+      grid-template-columns: minmax(78px, .9fr) minmax(100px, 1.0fr) minmax(64px, 1.1fr) minmax(100px, 1.2fr) minmax(100px, 1.1fr);
+      align-items: center;
+      gap: 10px;
+      padding: 11px 0;
+      border-top: 1px solid #082a2d;
+      font-size: 12px;
+    }
+
+    .agent-id {
+      color: #397f81;
+    }
+
+    .agent-name {
+      color: #a8e9e6;
+      letter-spacing: 1px;
+    }
+
+    .agent-mission {
+      color: #a8e9e6;
+      letter-spacing: 1px;
+    }
+
+    .agent-number {
+      color: #397f81;
+    }
+
+    .agent-status {
+      color: var(--cyan);
+      white-space: nowrap;
+    }
+
+    .agent-warning {
+      color: #e4bd55;
+    }
+
+
+    /* DASHBOARD */
+    .dashboard {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr 1fr;
+      gap: 12px;
+    }
+
+    .radar {
+      height: 280px;
+      position: relative;
+      display: grid;
+      place-items: center;
+      background:
+        linear-gradient(#063a3b 1px, transparent 1px),
+        linear-gradient(90deg, #063a3b 1px, transparent 1px);
+      background-size: 25px 25px;
+    }
+
+    .radar-circle {
+      width: 225px;
+      height: 225px;
+      border: 1px solid var(--cyan);
+      border-radius: 55%;
+      position: relative;
+      box-shadow: 0 0 15px rgba(0, 255, 240, .18);
+    }
+
+    .radar-circle:before,
+    .radar-circle:after {
+      content: "";
+      position: absolute;
+      border: 1px solid #087274;
+      border-radius: 50%;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    .radar-circle:before {
+      width: 140px;
+      height: 140px;
+    }
+
+    .radar-circle:after {
+      width: 70px;
+      height: 70px;
+    }
+
+    .radar-line {
+      position: absolute;
+      width: 50%;
+      height: 1px;
+      left: 50%;
+      top: 50%;
+      transform-origin: left;
+      background: linear-gradient(90deg, var(--cyan), transparent);
+      animation: radar 2s linear infinite;
+    }
+
+    .dot {
+      position: absolute;
+      width: 7px;
+      height: 7px;
+      background: var(--cyan);
+      border-radius: 50%;
+      box-shadow: 0 0 8px var(--cyan);
+      top: 66%;
+      left: 30%;
+    }
+
+
+    .dot1 {
+      position: absolute;
+      width: 7px;
+      height: 7px;
+      background: var(--cyan);
+      border-radius: 50%;
+      box-shadow: 0 0 8px var(--cyan);
+      top: 26%;
+      left: 34%;
+    }
+
+    .dot2 {
+      position: absolute;
+      width: 7px;
+      height: 7px;
+      background: var(--cyan);
+      border-radius: 50%;
+      box-shadow: 0 0 8px var(--cyan);
+      left: 66%;
+      top: 40%;
+    }
+
+    .dot3 {
+      position: absolute;
+      width: 7px;
+      height: 7px;
+      background: var(--cyan);
+      border-radius: 50%;
+      box-shadow: 0 0 8px var(--cyan);
+      left: 63%;
+      top: 80%;
+    }
+
+    @keyframes radar {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .stat {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid #082a2d;
+      font-size: 9px;
+    }
+
+    .stat span:first-child {
+      color: #4c7778;
+    }
+
+    .stat span:last-child {
+      color: var(--cyan);
+    }
+
+    .bar {
+      height: 6px;
+      background: #062124;
+      margin: 6px 0 13px;
+      border: 1px solid #0a4043;
+    }
+
+    .bar i {
+      display: block;
+      height: 100%;
+      background: linear-gradient(90deg, #05686a, var(--cyan));
+      box-shadow: 0 0 7px var(--cyan);
+    }
+
+    .meter {
+      height: 180px;
+      display: flex;
+      align-items: flex-end;
+      gap: 7px;
+      padding: 12px;
+    }
+
+    .meter i {
+      flex: 1;
+      background: linear-gradient(to top, #087779, var(--cyan));
+      box-shadow: 0 0 8px rgba(0, 255, 240, .2);
+      min-height: 15px;
+    }
+
+    /* CHART */
+    .chart {
+      height: 220px;
+      position: relative;
+      padding: 15px;
+      background: linear-gradient(#082629 1px, transparent 1px), linear-gradient(90deg, #082629 1px, transparent 1px);
+      background-size: 25px 25px;
+    }
+
+    .chart svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .line {
+      fill: none;
+      stroke: var(--cyan);
+      stroke-width: 2;
+      filter: drop-shadow(0 0 4px var(--cyan));
+    }
+
+    .axis {
+      stroke: #13565a;
+      stroke-width: 1;
+    }
+
+    /* ORBIT */
+    .orbitbox {
+      height: 220px;
+      display: grid;
+      place-items: center;
+      position: relative;
+    }
+
+    .orbit {
+      width: 150px;
+      height: 150px;
+      border: 1px solid var(--cyan);
+      border-radius: 50%;
+      transform: rotate(25deg);
+      position: relative;
+      box-shadow: 0 0 18px rgba(0, 255, 240, .12);
+    }
+
+    .orbit:before,
+    .orbit:after {
+      content: "";
+      position: absolute;
+      inset: 25px;
+      border: 1px solid #087274;
+      border-radius: 50%;
+    }
+
+    .orbit:after {
+      inset: -18px 35px;
+      transform: rotate(60deg);
+    }
+
+    .node {
+      position: absolute;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 12px var(--cyan);
+    }
+
+    .n1 {
+      top: 0;
+      left: 48%;
+    }
+
+    .n2 {
+      right: 2%;
+      top: 43%;
+    }
+
+    .n3 {
+      bottom: 4%;
+      left: 45%;
+    }
+
+    .n4 {
+      left: 1%;
+      top: 43%;
+    }
+
+    /* TERMINAL */
+    .terminal {
+      min-height: 200px;
+      background: #010404;
+      border: 1px solid #0a4145;
+      padding: 15px;
+      color: #55b9b8;
+      font-size: 10px;
+      line-height: 1.8;
+    }
+
+    .terminal b {
+      color: var(--cyan);
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 7px;
+      height: 12px;
+      background: var(--cyan);
+      animation: blink 1s infinite;
+    }
+
+    @keyframes blink {
+      50% {
+        opacity: 0;
+      }
+    }
+
+    /* TABLE */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 9px;
+    }
+
+    th,
+    td {
+      border-bottom: 1px solid #082b2e;
+      padding: 10px;
+      text-align: left;
+    }
+
+    th {
+      color: var(--cyan);
+      font-weight: normal;
+      letter-spacing: 1px;
+    }
+
+    td {
+      color: #638f90;
+    }
+
+    .online {
+      color: #54e5d5;
+    }
+
+    .warning {
+      color: #e4bd55;
+    }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid #073033;
+      padding: 18px 3%;
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      color: #386b6d;
+      font-size: 8px;
+      letter-spacing: 1.5px;
+    }
+
+    @media(max-width:900px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .hero p {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .core {
+        width: 280px;
+        height: 280px;
+      }
+
+      .grid4,
+      .grid3 {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .dashboard {
+        grid-template-columns: 1fr;
+      }
+
+      .navlinks {
+        display: none;
+      }
+    }
+
+    @media(max-width:560px) {
+
+      .grid4,
+      .grid3,
+      .grid2 {
+        grid-template-columns: 1fr;
+      }
+
+      .core {
+        width: 245px;
+        height: 245px;
+      }
+
+      .core-inner {
+        width: 115px;
+        height: 115px;
+      }
+
+      .number {
+        font-size: 28px;
+      }
+
+      footer {
+        flex-direction: column;
+      }
+    }
+
+    /* ===== EXTENDED SECTIONS ===== */
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 18px;
+    }
+
+    .tag {
+      border: 1px solid #0b5559;
+      color: #4ca9aa;
+      padding: 6px 9px;
+      font-size: 8px;
+      letter-spacing: 1px;
+      background: #031011;
+    }
+
+    .tag.active {
+      border-color: #00fff0;
+      color: #00fff0;
+      box-shadow: 0 0 9px rgba(0, 255, 240, .15);
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 20px;
+      margin-bottom: 16px;
+    }
+
+    .section-head p {
+      max-width: 520px;
+      margin: 0;
+      color: #4f8283;
+      font-size: 9px;
+      line-height: 1.7;
+    }
+
+    .hex-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 9px;
+    }
+
+    .hex {
+      height: 72px;
+      border: 1px solid #0a4549;
+      background: #03090a;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      position: relative;
+      color: #58babb;
+      font-size: 8px;
+      letter-spacing: 1px;
+    }
+
+    .hex b {
+      display: block;
+      color: var(--cyan);
+      font-size: 14px;
+      margin-bottom: 4px;
+    }
+
+    .progress-row {
+      margin: 13px 0;
+    }
+
+    .progress-row .label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 9px;
+      color: #5e9293;
+    }
+
+    .pulse {
+      height: 3px;
+      background: #082a2d;
+      margin-top: 6px;
+      overflow: hidden;
+    }
+
+    .pulse i {
+      display: block;
+      width: 45%;
+      height: 100%;
+      background: var(--cyan);
+      box-shadow: 0 0 9px var(--cyan);
+      animation: pulseMove 2.2s infinite;
+    }
+
+    @keyframes pulseMove {
+      0% {
+        transform: translateX(-100%);
+      }
+
+      100% {
+        transform: translateX(250%);
+      }
+    }
+
+    .big-number {
+      text-align: center;
+      font-size: 45px;
+      color: var(--cyan);
+      text-shadow: 0 0 18px rgba(0, 255, 240, .3);
+      padding: 14px 0;
+    }
+
+    .big-number small {
+      font-size: 8px;
+      color: #4d8889;
+      display: block;
+      letter-spacing: 2px;
+    }
+
+    .timeline {
+      position: relative;
+      padding-left: 24px;
+    }
+
+    .timeline:before {
+      content: "";
+      position: absolute;
+      left: 7px;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: #0a4a4e;
+    }
+
+    .event {
+      position: relative;
+      padding: 0 0 20px;
+    }
+
+    .event:before {
+      content: "";
+      position: absolute;
+      left: -20px;
+      top: 3px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 9px var(--cyan);
+    }
+
+    .event time {
+      font-size: 8px;
+      color: #00c9c1;
+    }
+
+    .event h3 {
+      font-size: 10px;
+      margin: 5px 0;
+      color: #a9e9e6;
+    }
+
+    .event p {
+      font-size: 9px;
+      color: #4f8182;
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .tech-art {
+      height: 170px;
+      border: 1px solid #0a4145;
+      position: relative;
+      overflow: hidden;
+      background:
+        linear-gradient(rgba(0, 255, 240, .07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 255, 240, .07) 1px, transparent 1px), #020809;
+      background-size: 18px 18px;
+    }
+
+    .tech-art:after {
+      content: "";
+      position: absolute;
+      inset: 20px;
+      border: 1px solid #07585c;
+      border-radius: 50%;
+      box-shadow: 0 0 20px rgba(0, 255, 240, .08);
+    }
+
+    .art-core {
+      position: absolute;
+      width: 82px;
+      height: 82px;
+      border: 2px solid var(--cyan);
+      border-radius: 50%;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 0 20px rgba(0, 255, 240, .25);
+    }
+
+    .art-core:before {
+      content: "";
+      position: absolute;
+      inset: 13px;
+      border: 1px dashed #0c8b8c;
+      border-radius: 50%;
+    }
+
+    .art-core:after {
+      content: "";
+      position: absolute;
+      inset: 28px;
+      border-radius: 50%;
+      background: #00fff0;
+      box-shadow: 0 0 24px #00fff0;
+    }
+
+    .art-line {
+      position: absolute;
+      left: 10%;
+      right: 10%;
+      top: 50%;
+      height: 1px;
+      background: #087174;
+      z-index: 2;
+    }
+
+    .art-v {
+      position: absolute;
+      top: 12%;
+      bottom: 12%;
+      left: 50%;
+      width: 1px;
+      background: #087174;
+      z-index: 2;
+    }
+
+    .art-title {
+      position: absolute;
+      left: 10px;
+      bottom: 9px;
+      z-index: 4;
+      color: #63b9b9;
+      font-size: 8px;
+      letter-spacing: 1px;
+    }
+
+    .command-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 9px;
+    }
+
+    .command {
+      min-height: 115px;
+      border: 1px solid #0a4246;
+      padding: 14px;
+      background: #03090a;
+    }
+
+    .command .code {
+      color: var(--cyan);
+      font-size: 9px;
+    }
+
+    .command h3 {
+      font-size: 10px;
+      margin: 10px 0 6px;
+      color: #a9e9e6;
+    }
+
+    .command p {
+      font-size: 8px;
+      color: #4f8182;
+      line-height: 1.5;
+      margin: 0;
+    }
+
+    .command.online {
+      box-shadow: inset 0 0 18px rgba(0, 255, 240, .035);
+    }
+
+    .command.online {
+      box-shadow: inset 0 0 18px rgba(0, 255, 240, .035);
+    }
+
+
+    .command.alert {
+      border-color: #7b6650;
+    }
+
+    .command.alert .code {
+      color: #e5c76d;
+    }
+
+    .network {
+      height: 260px;
+      position: relative;
+      overflow: hidden;
+      background:
+        linear-gradient(rgba(0, 255, 240, .055) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 255, 240, .055) 1px, transparent 1px);
+      background-size: 25px 25px;
+    }
+
+    .node2 {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      border: 1px solid var(--cyan);
+      border-radius: 50%;
+      box-shadow: 0 0 10px rgba(0, 255, 240, .3);
+      background: #021012;
+    }
+
+    .node2:after {
+      content: "";
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: var(--cyan);
+      border-radius: 50%;
+      left: 4px;
+      top: 4px;
+    }
+
+    .node-a {
+      left: 14%;
+      top: 27%;
+    }
+
+    .node-b {
+      left: 48%;
+      top: 17%;
+    }
+
+    .node-c {
+      right: 13%;
+      top: 35%;
+    }
+
+    .node-d {
+      left: 29%;
+      bottom: 18%;
+    }
+
+    .node-e {
+      right: 28%;
+      bottom: 22%;
+    }
+
+    .connector {
+      position: absolute;
+      height: 1px;
+      background: linear-gradient(90deg, #0b7778, var(--cyan), #0b7778);
+      transform-origin: left;
+      opacity: .55;
+    }
+
+    .con1 {
+      width: 35%;
+      left: 17%;
+      top: 30%;
+      transform: rotate(-14deg);
+    }
+
+    .con2 {
+      width: 30%;
+      left: 51%;
+      top: 22%;
+      transform: rotate(20deg);
+    }
+
+    .con3 {
+      width: 31%;
+      left: 32%;
+      top: 67%;
+      transform: rotate(-17deg);
+    }
+
+    .con4 {
+      width: 26%;
+      left: 54%;
+      top: 65%;
+      transform: rotate(-22deg);
+    }
+
+    .data-stream {
+      height: 150px;
+      overflow: hidden;
+      border: 1px solid #083c40;
+      padding: 12px;
+      font-size: 8px;
+      color: #3e9293;
+      line-height: 1.9;
+      background: #010506;
+    }
+
+    .data-stream span {
+      color: var(--cyan)
+    }
+
+    .command-search {
+      width: 100%;
+      background: #020708;
+      border: 1px solid #0a4a4d;
+      color: var(--cyan);
+      padding: 11px;
+      font: 9px "Courier New";
+      outline: none;
+      margin-bottom: 10px
+    }
+
+    .command-search:focus {
+      box-shadow: 0 0 12px rgba(0, 255, 240, .15);
+    }
+
+    @media(max-width:900px) {
+      .hex-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .command-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .gallery {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media(max-width:560px) {
+      .hex-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .command-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .section-head {
+        display: block;
+      }
+    }
+
+    /* CONNECTED FILES: functional OPEN FILE buttons + report modal */
+    .card button,
+    .open-report {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 8px;
+      padding: 9px 12px;
+      color: var(--cyan);
+      background: rgba(0, 255, 240, .045);
+      border: 1px solid #087174;
+      font: inherit;
+      font-size: 9px;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: .2s ease;
+    }
+
+    .card button:hover,
+    .open-report:hover {
+      color: #010607;
+      background: var(--cyan);
+      box-shadow: 0 0 18px rgba(0, 255, 240, .22);
+      transform: translateY(-1px);
+    }
+
+    .report-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(0, 5, 6, .86);
+      backdrop-filter: blur(8px);
+    }
+
+    .report-modal.is-open {
+      display: flex;
+    }
+
+    .report-dialog {
+      width: min(520px, 100%);
+      position: relative;
+      padding: 26px;
+      color: var(--text);
+      background: linear-gradient(145deg, #071719, #020607);
+      border: 1px solid var(--cyan);
+      box-shadow: 0 0 40px rgba(0, 255, 240, .13);
+      animation: reportAppear .22s ease-out;
+    }
+
+    @keyframes reportAppear {
+      from {
+        opacity: 0;
+        transform: translateY(10px) scale(.98);
+      }
+
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    .report-kicker {
+      color: var(--cyan);
+      font-size: 9px;
+      letter-spacing: 2px;
+      margin-bottom: 12px;
+    }
+
+    .report-dialog h2 {
+      color: #dffffd;
+      font-size: 20px;
+      letter-spacing: 2px;
+      margin: 0 35px 14px 0;
+    }
+
+    .report-dialog p {
+      color: #79a9a8;
+      font-size: 11px;
+      line-height: 1.8;
+    }
+
+    .report-details {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 18px 0;
+    }
+
+    .report-detail {
+      border: 1px solid #0a4145;
+      padding: 12px;
+      color: #579091;
+      font-size: 9px;
+      line-height: 1.8;
+    }
+
+    .report-detail strong {
+      display: block;
+      color: var(--cyan);
+      font-size: 11px;
+      font-weight: normal;
+    }
+
+    .report-close {
+      position: absolute;
+      top: 13px;
+      right: 13px;
+      border: 1px solid #0a4145;
+      background: transparent;
+      color: var(--cyan);
+      padding: 5px 10px;
+      cursor: pointer;
+    }
+
+    .report-close:hover {
+      background: var(--cyan);
+      color: #010607;
+    }
+
+    .report-footnote {
+      color: #497879;
+      font-size: 8px;
+      line-height: 1.6;
+    }
+
+    @media(max-width:560px) {
+      .report-dialog {
+        padding: 21px;
+      }
+
+      .report-details {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    /* ***************************** */
+
+    /* =========================
+   NETWORK
+========================= */
+
+    .network {
+      position: relative;
+      height: 550px;
+      border: 1px solid #17442a;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at center,
+          rgba(0, 255, 100, .08),
+          transparent 35%),
+        #020503;
+    }
+
+    .network-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0, 255, 100, .07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 255, 100, .07) 1px, transparent 1px);
+      background-size: 45px 45px;
+    }
+
+    svg.network-lines {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      inset: 0;
+    }
+
+    .network-line {
+      stroke: #00ff66;
+      stroke-width: 1;
+      opacity: .22;
+    }
+
+    .network-node {
+      position: absolute;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: #00ff66;
+      box-shadow: 0 0 20px #00ff66;
+    }
+
+    .network-node.red {
+      background: #ff2424;
+      box-shadow: 0 0 20px #ff2424;
+    }
+
+    .node-label {
+      position: absolute;
+      margin-top: 20px;
+      margin-left: -15px;
+      color: #6a8875;
+      font-size: 8px;
+      white-space: nowrap;
+    }
+
+    .n1 {
+      left: 18%;
+      top: 27%;
+    }
+
+    .n2 {
+      left: 34%;
+      top: 53%;
+    }
+
+    .n3 {
+      left: 51%;
+      top: 24%;
+    }
+
+    .n4 {
+      left: 72%;
+      top: 39%;
+    }
+
+    .n5 {
+      left: 82%;
+      top: 68%;
+    }
+
+    .n6 {
+      left: 58%;
+      top: 77%;
+    }
+
+    .n7 {
+      left: 27%;
+      top: 77%;
+    }
+
+    .n8 {
+      left: 90%;
+      top: 17%;
+    }
+
+    /* ***************************** */
+  </style>
+</head>
+
+<body>
+
+  <!-- LOADING -->
+  <div id="loading">
+    <div class="loaderText">
+      LOADING SKULL SOURCE...
+    </div>
+    <div class="loaderBar">
+      <div></div>
+    </div>
+  </div>
+
+  <div id="login">
+    <div class="login-box">
+      <div class="login-logo">
+        CYBER NEXUS
+      </div>
+      <div class="login-sub">
+        AUTHORIZED ACCESS // DIGITAL INTELLIGENCE LAB
+      </div>
+      <div class="field">
+        <label>USERNAME</label>
+        <input id="user" autocomplete="off" placeholder="Enter username">
+      </div>
+      <div class="field">
+        <label>PASSWORD</label>
+        <input id="pass" type="password" placeholder="Enter password">
+      </div>
+      <button class="login-btn" onclick="login()">ENTER DATABASE</button>
+      <div id="err" class="error"></div>
+      <div class="demo-note">INTERFACE • CLIENT-SIDE LOGIN</div>
+    </div>
+  </div>
+
+  <nav>
+    <div class="container nav">
+      <div class="brand">
+        <div class="brandmark">◉</div>
+        <div>SKULL SOURCE<small>ADVANCED TECHNOLOGY INTERFACE(FUTURE SYSTEM MONITORING PLATFORM)</small></div>
+      </div>
+      <div class="navlinks">
+        <a href="#dashboard">AGENTS</a>
+        <a href="#systems">SYSTEMS</a>
+        <a href="#analytics">ANALYTICS</a>
+        <a href="#terminal">TERMINAL</a>
+      </div>
+      <button class="logout" onclick="logout()">LOGOUT</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <div class="kicker">// TECHNOLOGY INTERFACE 1972 //</div>
+        <img src="image.png" alt="skull king" style="height: 250px;width: auto;">
+        <h1>SKULL<br>SOURCE</h1>
+        <h2>FUTURE SYSTEM MONITORING PLATFORM</h2>
+        <p>A futuristic control interface inspired by the uploaded reference: cyan holographic graphics, circular
+          instrumentation, technical grids, data panels and a dark high-tech laboratory atmosphere.</p>
+        <a class="btn" href="#dashboard">OPEN SYSTEM →</a>
+        <div class="hero-tags">
+          <span class="tag active">CORE ONLINE</span>
+          <span class="tag">AI MONITORING</span>
+          <span class="tag">SECURE LINK</span>
+          <span class="tag">24/7 TELEMETRY</span>
+        </div>
+      </div>
+
+      <div class="core-wrap">
+        <div class="core">
+          <div class="radar-line"></div>
+          <div class="core-inner">
+            <div>
+              <span class="number" id="coreValue">245</span>
+              <span class="unit">CORE RPM</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="title">
+          LIVE SYSTEM TRACKING
+        </div>
+        <div class="stat">
+          <span>TOTAL AGENTS</span>
+          <span>12</span>
+        </div>
+        <div class="stat">
+          <span>MISSION RATE </span>
+          <span>HEIGH SUCCESS</span>
+        </div>
+        <div class="stat">
+          <span>NETWORK</span>
+          <span class="online">FULL UNDER CONTROL</span>
+        </div>
+        <div class="stat">
+          <span>MISSION RATE</span>
+          <span>95.6%</span>
+        </div>
+        <div class="stat">
+          <span>MISSION TYPE</span>
+          <span>ALL MISSIONS</span>
+        </div>
+        <div class="stat">
+          <span>SECURITY</span>
+          <span>HEIGH ACTIVE</span>
+        </div>
+        <div style="margin-top:17px" class="title">POWER LOAD</div>
+        <div class="bar">
+          <i style="width:48%"></i>
+        </div>
+        <div class="title">CORE STABILITY</div>
+        <div class="bar">
+          <i style="width:76%"></i>
+        </div>
+        <div class="title">INFORMATION SECURITY</div>
+        <div class="bar">
+          <i style="width:98%"></i>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="dashboard">
+      <div class="panel agents-panel">
+        <div class="agents-heading">
+          <div class="agent-id">AGENT CODE</div>
+          <div class="agent-name">AGENTS NAME</div>
+          <div class="agent-mission">MISSION TYPE</div>
+          <div class="agent-number">AGENTS CONTACT</div>
+          <span class="agents-status">AGENT STATUS</span>
+        </div>
+        <div class="agent-row">
+          <span class="agent-id">8263</span>
+          <span class="agent-name">TIGER</span>
+          <span class="agent-mission">open field</span>
+          <span class="agent-number">1484987894</span>
+          <span class="agent-status">● ONLINE</span>
+        </div>
+        <div class="agent-row">
+          <span class="agent-id">1852</span>
+          <span class="agent-name">DHRUVA</span>
+          <span class="agent-mission">open field</span>
+          <span class="agent-number">8274846931</span>
+          <span class="agent-status">● ONLINE</span>
+        </div>
+        <div class="agent-row">
+          <span class="agent-id">9894</span>
+          <span class="agent-name">KALI</span>
+          <span class="agent-mission">Tech field</span>
+          <span class="agent-number">3465879125</span>
+          <span class="agent-status agent-warning">● ON MISSION</span>
+        </div>
+        <div class="agent-row">
+          <span class="agent-id">7642</span>
+          <span class="agent-name">RUDRA</span>
+          <span class="agent-mission">Tech feild</span>
+          <span class="agent-number">1937468254</span>
+          <span class="agent-status">● ONLINE</span>
+        </div>
+        <div class="agent-row">
+          <span class="agent-id">6497</span>
+          <span class="agent-name">VIJAY</span>
+          <span class="agent-mission">all field</span>
+          <span class="agent-number">1039758426</span>
+          <span class="agent-status agent-warning">● ON MISSION</span>
+        </div>
+        <div class="agent-row">
+          <span class="agent-id">9547</span>
+          <span class="agent-name">ARAV</span>
+          <span class="agent-mission">tech field</span>
+          <span class="agent-number">7893214565</span>
+          <span class="agent-status">● ONLINE</span>
+        </div>
+        <div class="agent-row">
+          <span class="agent-id">6728</span>
+          <span class="agent-name">PATHAN</span>
+          <span class="agent-mission">open field</span>
+          <span class="agent-number">1556527856</span>
+          <span class="agent-status">● ONLINE</span>
+        </div>
+        <div class="agent-row">
+          <span class="agent-id">7748</span>
+          <span class="agent-name">KABIR</span>
+          <span class="agent-mission">open field</span>
+          <span class="agent-number">9754987894</span>
+          <span class="agent-status">● ONLINE</span>
+        </div>
+        <div class="agent-row">
+          <span class="agent-id">8915</span>
+          <span class="agent-name">SANKER</span>
+          <span class="agent-mission">secrete field</span>
+          <span class="agent-number">5773629924</span>
+          <span class="agent-status agent-warning">● ON MISSION</span>
+        </div>
+        <div class="agent-row">
+          <span class="agent-id">5142</span>
+          <span class="agent-name">SURYA</span>
+          <span class="agent-mission">tech field</span>
+          <span class="agent-number">8364920494</span>
+          <span class="agent-status">● ONLINE</span>
+        </div>
+        <div class="agent-row">
+          <span class="agent-id">3486</span>
+          <span class="agent-name">KARTIK</span>
+          <span class="agent-mission">open field</span>
+          <span class="agent-number">6123518826</span>
+          <span class="agent-status agent-warning">● ON MISSION</span>
+        </div>
+        <div class="agent-row">
+          <span class="agent-id">1847</span>
+          <span class="agent-name">JAGDISH</span>
+          <span class="agent-mission">Tech field</span>
+          <span class="agent-number">9246837156</span>
+          <span class="agent-status">● ONLINE</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- editing done -->
+
+    <section class="section" id="dashboard">
+      <div class="title">// HEIGH RADAR SCANNER // BASE LOCATOR</div>
+      <div class="dashboard">
+        <div class="panel">
+          <div class="title">RADAR MATRIX</div>
+          <div class="radar">
+            <div class="radar-circle">
+              <div class="radar-line"></div>
+              <div class="dot"></div>
+              <div class="dot1"></div>
+              <div class="dot2"></div>
+              <div class="dot3"></div>
+            </div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="title">SIGNAL ANALYSIS</div>
+          <div class="chart">
+            <svg viewBox="0 0 500 190" preserveAspectRatio="none">
+              <path class="axis" d="M0 160 H500 M0 110 H500 M0 60 H500" />
+              <path class="line"
+                d="M0 195 C45 140,55 105,90 120 S135 155,175 100 S225 75,260 125 S310 135,350 72 S405 55,440 98 S470 130,500 89" />
+            </svg>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="title">OUTPUT LEVEL</div>
+          <div class="meter">
+            <i style="height:50%"></i><i style="height:88%"></i><i style="height:62%"></i>
+            <i style="height:72%"></i><i style="height:95%"></i><i style="height:65%"></i>
+            <i style="height:42%"></i><i style="height:58%"></i><i style="height:69%"></i>
+            <i style="height:82%"></i><i style="height:60%"></i><i style="height:100%"></i>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="systems">
+      <div class="title">// CONNECTED SYSTEM</div>
+      <div class="grid4">
+        <div class="panel card">
+          <div class="icon">◎</div>
+          <h3>CYBER SECURITY</h3>
+          <p>Central monitoring unit with continuous performance analysis and circular telemetry visualization.</p>
+        </div>
+        <div class="panel card">
+          <div class="icon">⌁</div>
+          <h3>SETERLIT ACCESS</h3>
+          <p>High-speed fictional data channels represented through live signal graphs and status indicators.</p>
+        </div>
+        <div class="panel card">
+          <div class="icon">◈</div>
+          <h3>QUANTUM SENSOR</h3>
+          <p>Precision sensor interface for tracking system stability, motion and environmental changes.</p>
+        </div>
+        <div class="panel card">
+          <div class="icon">▣</div>
+          <h3>SECURITY GRID</h3>
+          <p>Layered access visualization designed for a futuristic technology command center.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="grid3">
+        <div class="panel">
+          <div class="title">ORBITAL MODULE</div>
+          <div class="orbitbox">
+            <div class="orbit">
+              <span class="node n1"></span>
+              <span class="node n2"></span>
+              <span class="node n3"></span>
+              <span class="node n4"></span>
+            </div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="title">PERFORMANCE METRICS</div>
+          <div class="stat"><span>PROCESSING</span><span>93.8%</span></div>
+          <div class="bar"><i style="width:94%"></i></div>
+          <div class="stat"><span>MEMORY</span><span>71.2%</span></div>
+          <div class="bar"><i style="width:71%"></i></div>
+          <div class="stat"><span>THERMAL</span><span>42.5%</span></div>
+          <div class="bar"><i style="width:43%"></i></div>
+          <div class="stat"><span>UPLINK</span><span>98.1%</span></div>
+          <div class="bar"><i style="width:98%"></i></div>
+        </div>
+
+        <div class="panel">
+          <div class="title">SYSTEM CLOCK</div>
+          <div style="font-size:30px;text-align:center;padding:30px 0;color:var(--cyan)" id="clock">00:00:00</div>
+          <p style="font-size:9px;color:#4f8586;text-align:center">OUR SYSTEM CLOCK</p>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="section">
+      <div class="section-head">
+        <div class="title">// CORE ARCHITECTURE</div>
+        <p>Expanded system overview with additional modules, status channels and live-style telemetry designed to make
+          the interface feel like a complete futuristic technology command center.</p>
+      </div>
+      <div class="hex-grid">
+        <div class="hex">
+          <div><b>01</b>CORE CPU</div>
+        </div>
+        <div class="hex">
+          <div><b>02</b>NEURAL LINK</div>
+        </div>
+        <div class="hex">
+          <div><b>03</b>OPTICAL IO</div>
+        </div>
+        <div class="hex">
+          <div><b>04</b>POWER BUS</div>
+        </div>
+        <div class="hex">
+          <div><b>05</b>DATA VAULT</div>
+        </div>
+        <div class="hex">
+          <div><b>06</b>AI ENGINE</div>
+        </div>
+        <div class="hex">
+          <div><b>07</b>QUANTUM NODE</div>
+        </div>
+        <div class="hex">
+          <div><b>08</b>RADAR LINK</div>
+        </div>
+        <div class="hex">
+          <div><b>09</b>GRID SYNC</div>
+        </div>
+        <div class="hex">
+          <div><b>10</b>VISION SYS</div>
+        </div>
+        <div class="hex">
+          <div><b>11</b>ARCHIVE</div>
+        </div>
+        <div class="hex">
+          <div><b>12</b>CONTROL</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div class="title">// COMMAND CENTER LOCATIONs</div>
+        <p>
+          These is some location of our base and all base are very secured but base number 10 is more secuared than
+          other base because base number 10 is main base.
+        </p>
+      </div>
+      <div class="command-grid">
+        <div class="command alert">
+          <div class="code">LOCATION 01 // GUJARAT</div>
+          <h3>AHMEDABAD </h3>
+          <p>The geographic coordinates of Ahmedabad are 23.0225° N, 72.5714° E.</p>
+          <p>• Latitude: 23° 1' 21'' North</p>
+          <p>• Longitude: 72° 34' 17'' East</p>
+        </div>
+        <div class="command online">
+          <div class="code">LOCATION 02 // GOA</div>
+          <h3>Vasco da Gama</h3>
+          <p>The geographic coordinates of Vasco da Gama are 15.3959° N, 73.8143° E.</p>
+          <p>• Latitude: 15° 23' 45'' North</p>
+          <p>• Longitude: 73° 48' 51'' East</p>
+        </div>
+        <div class="command online">
+          <div class="code">LOCATION 03 // JHARKHAND</div>
+          <h3>Jamshedpur</h3>
+          <p>The geographic coordinates of Jamshedpur are 22.8046° N, 86.2029° E.</p>
+          <p>• Latitude: 22° 48' 17'' North</p>
+          <p>• Longitude: 86° 12' 10'' East</p>
+        </div>
+        <div class="command online">
+          <div class="code">LOCATION 04 // NAGALAND</div>
+          <h3>Dimapur</h3>
+          <p>
+            The geographic coordinates of Dimapur are 25.8617° N, 93.7538° E.
+          </p>
+          <p>
+            • Latitude: 25° 51' 42'' North
+          </p>
+          <p>
+            • Longitude: 93° 45' 14'' East
+          </p>
+        </div>
+        <div class="command alert">
+          <div class="code">LOCATION 05 // RAJASTHAN</div>
+          <h3>JAIPUR</h3>
+          <p>
+            The geographic coordinates of Jaipur are 26.9124° N, 75.7873° E.
+          </p>
+          <p>
+            • Latitude: 26° 54' 45'' North
+          </p>
+          <p>
+            • Longitude: 75° 47' 14'' East
+          </p>
+        </div>
+        <div class="command online">
+          <div class="code">LOCATION 06 // UTTRAKHAND</div>
+          <h3>Dehradun</h3>
+          <p>
+            The geographic coordinates of Dehradun are 30.3165° N, 78.0322° E.
+          </p>
+          <p>
+            • Latitude: 30° 18' 59'' North
+          </p>
+          <p>
+            • Longitude: 78° 1' 56'' East
+          </p>
+        </div>
+        <div class="command online">
+          <div class="code">LOCATION 07 // MAHARASHTRA</div>
+          <h3>Mumbai</h3>
+          <p>
+            The geographic coordinates of Mumbai are 19.0760° N, 72.8777° E.
+          </p>
+          <p>
+            • Latitude: 19° 4' 34'' North
+          </p>
+          <p>
+            • Longitude: 72° 52' 40'' East
+          </p>
+        </div>
+        <div class="command alert">
+          <div class="code">LOCATION 08 // HIMACHAL PRADESH</div>
+          <h3>Shimla</h3>
+          <p>
+            The geographic coordinates of Shimla are 31.1048° N, 77.1734° E.
+          </p>
+          <p>
+            • Latitude: 31° 6' 17'' North
+          </p>
+          <p>
+            • Longitude: 77° 10' 24'' East
+          </p>
+        </div>
+        <div class="command online">
+          <div class="code">LOCATION 09 // CHHATTISGARH</div>
+          <h3>Raipur</h3>
+          <p>
+            The geographic coordinates of Raipur are 21.2514° N, 81.6296° E.
+          </p>
+          <p>
+            • Latitude: 21° 15' 5'' North
+          </p>
+          <p>
+            • Longitude: 81° 37' 47'' East
+          </p>
+        </div>
+        <div class="command online">
+          <div class="code">LOCATION 10 // BIHAR</div>
+          <h3>patna</h3>
+          <p>
+            The geographic coordinates of Patna are 25.5941° N, 85.1376° E.
+          </p>
+          <p>
+            • Latitude: 25° 35' 39'' North
+          </p>
+          <p>
+            • Longitude: 85° 8' 15'' East
+          </p>
+        </div>
+        <div class="command alert">
+          <div class="code">LOCATION 11 // UTTER PRADESH</div>
+          <h3>kanpur</h3>
+          <p>
+            The geographic coordinates of Kanpur are 26.4499° N, 80.3319° E.
+          </p>
+          <p>
+            • Latitude: 26° 26' 60'' North
+          </p>
+          <p>
+            • Longitude: 80° 19' 55'' East
+          </p>
+        </div>
+        <div class="command online">
+          <div class="code">LOCATION 12 // TAMIL NADU</div>
+          <h3>Chennai</h3>
+          <p>
+            The geographic coordinates of Chennai are 13.0843° N, 80.2705° E.
+          </p>
+          <p>
+            • Latitude: 13° 5' 3'' North
+          </p>
+          <p>
+            • Longitude: 80° 16' 14'' East
+          </p>
+        </div>
+        <div class="command online">
+          <div class="code">LOCATION 13 // JAMMU AND KASHMIR</div>
+          <h3>Srinagar</h3>
+          <p>
+            The geographic coordinates of Srinagar are 34.0837° N, 74.7973° E.
+          </p>
+          <p>
+            • Latitude: 34° 5' 1'' North
+          </p>
+          <p>
+            • Longitude: 74° 47' 50'' East
+          </p>
+        </div>
+        <div class="command online">
+          <div class="code">LOCATION 14 // NAGALAND</div>
+          <h3>Dimapur</h3>
+          <p>
+            The geographic coordinates of Dimapur are 25.8617° N, 93.7538° E.
+          </p>
+          <p>
+            • Latitude: 25° 51' 42'' North
+          </p>
+          <p>
+            • Longitude: 93° 45' 14'' East
+          </p>
+        </div>
+        <div class="command alert">
+          <div class="code">LOCATION 15 // West Bengal</div>
+          <h3>kolkata</h3>
+          <p>
+            The geographic coordinates of Kolkata are 22.5744° N, 88.3629° E.
+          </p>
+          <p>
+            • Latitude: 22° 34' 28'' North
+          </p>
+          <p>
+            • Longitude: 88° 21' 46'' East
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="grid2">
+        <div class="panel">
+          <div class="title">// NETWORK TOPOLOGY</div>
+          <div class="network">
+            <span class="node2 node-a"></span><span class="node2 node-b"></span><span class="node2 node-c"></span>
+            <span class="node2 node-d"></span><span class="node2 node-e"></span>
+            <span class="connector con1"></span><span class="connector con2"></span><span
+              class="connector con3"></span><span class="connector con4"></span>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="title">// OUR BASE SYSTEM CAPACITY</div>
+          <div class="big-number">87.9<small>OVERALL SYSTEM EFFICIENCY</small></div>
+          <div class="progress-row">
+            <div class="label"><span>PROCESSOR</span><span>91%</span></div>
+            <div class="bar"><i style="width:91%"></i></div>
+          </div>
+          <div class="progress-row">
+            <div class="label"><span>DATA LINK AND DATA HACKING CAPACITY</span><span>98%</span></div>
+            <div class="bar"><i style="width:98%"></i></div>
+          </div>
+          <div class="progress-row">
+            <div class="label"><span>RAIDAR SENSOR</span><span>89%</span></div>
+            <div class="bar"><i style="width:89%"></i></div>
+          </div>
+          <div class="progress-row">
+            <div class="label"><span>POWER OVER LOADING</span><span>87%</span></div>
+            <div class="bar"><i style="width:87%"></i></div>
+          </div>
+          <div class="progress-row">
+            <div class="label"><span>TRACKING SPEED</span><span>96%</span></div>
+            <div class="bar"><i style="width:96%"></i></div>
+          </div>
+          <div class="progress-row">
+            <div class="label"><span>SETERLIT TRACKING</span><span>79%</span></div>
+            <div class="bar"><i style="width:79%"></i></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="title">// TECHNOLOGY VISUAL LAB</div>
+      <div class="gallery">
+        <div class="panel">
+          <div class="tech-art">
+            <div class="art-line"></div>
+            <div class="art-v"></div>
+            <div class="art-core"></div>
+            <div class="art-title">CORE SCHEMATIC // A-01</div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="tech-art">
+            <div class="art-line" style="transform:rotate(35deg)"></div>
+            <div class="art-v" style="transform:rotate(35deg);transform-origin:center"></div>
+            <div class="art-core"></div>
+            <div class="art-title">ORBITAL SENSOR // B-07</div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="tech-art">
+            <div class="art-line" style="transform:rotate(-25deg)"></div>
+            <div class="art-v"></div>
+            <div class="art-core"></div>
+            <div class="art-title">QUANTUM NODE // C-12</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="grid2">
+        <div class="panel">
+          <div class="title">// ALL BASE TASK DONE IN SECRETLY</div>
+          <div class="timeline">
+
+            <div class="event"><time>PHASE 01 // DATA INITIALIZATION</time>
+              <h3>CORE FRAMEWORK ACTIVATED</h3>
+              <p>Primary interface architecture and telemetry visualization initialized.</p>
+            </div>
+
+            <div class="event"><time>PHASE 02 // DATA SCANNING</time>
+              <h3>SENSOR NETWORK CONNECTED</h3>
+              <p>Fictional monitoring nodes synchronized with the central control matrix.</p>
+            </div>
+
+            <div class="event"><time>PHASE 03 // SATELLITE HACKING</time>
+              <h3>NETWORK CONNECTE TO SATELLITE</h3>
+              <p>Fictional monitoring nodes synchronized with the central control matrix.</p>
+            </div>
+
+            <div class="event"><time>PHASE 04 // HACKING DATA</time>
+              <h3>DATA ENGINE ONLINE</h3>
+              <p>Performance charts, status indicators and signal analysis enabled.</p>
+            </div>
+
+            <div class="event"><time>PHASE 05 // ACCESS ALL SYSTEM</time>
+              <h3>NEON CORE OPERATIONAL</h3>
+              <p>All primary interface modules report nominal status.</p>
+            </div>
+
+          </div>
+        </div>
+        <div class="panel">
+          <div class="title">// RAW TELEMETRY STREAM</div>
+          <div class="data-stream">
+            [21:42:01] <span>CORE</span> :: 245K :: STABLE<br>
+            [21:42:02] SENSOR.A :: 093 :: ACTIVE<br>
+            [21:42:03] <span>POWER</span> :: 087.4% :: NOMINAL<br>
+            [21:42:04] LINK.04 :: 99.2% :: SYNC<br>
+            [21:42:05] OPTICAL :: 72.8% :: READY<br>
+            [21:42:06] <span>AI.MODULE</span> :: 93.8% :: RUNNING<br>
+            [21:42:07] RADAR :: 05 NODES :: TRACKED<br>
+            [21:42:08] SECURITY :: ACTIVE :: LEVEL 04<br>
+            [21:42:09] ARCHIVE :: 2048 BLOCKS :: READY<br>
+            [21:42:10] <span>CORE</span> :: PULSE DETECTED :: NORMAL<br>
+            [21:42:11] SYSTEM :: ALL MODULES :: NOMINAL
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+     RED TEAM NETWORK
+===================================================== -->
+    <section id="network">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-number">
+              // DIGITAL MAPPING
+            </div>
+            <h2 class="section-title">
+              RED TEAM NETWORK
+            </h2>
+          </div>
+          <div class="section-desc">
+            Fictional visualization representing interconnected
+            systems, nodes and research environments.
+          </div>
+        </div>
+        <div class="network">
+          <div class="network-grid"></div>
+          <svg class="network-lines" viewBox="0 0 1000 550" preserveAspectRatio="none">
+            <line class="network-line" x1="185" y1="154" x2="350" y2="300" />
+            <line class="network-line" x1="350" y1="300" x2="520" y2="138" />
+            <line class="network-line" x1="520" y1="138" x2="720" y2="220" />
+            <line class="network-line" x1="720" y1="220" x2="830" y2="385" />
+            <line class="network-line" x1="520" y1="138" x2="590" y2="430" />
+            <line class="network-line" x1="350" y1="300" x2="280" y2="430" />
+            <line class="network-line" x1="720" y1="220" x2="910" y2="100" />
+          </svg>
+          <div class="network-node n1">
+            <span class="node-label">NODE_ALPHA</span>
+          </div>
+          <div class="network-node n2">
+            <span class="node-label">AI_CORE</span>
+          </div>
+          <div class="network-node n3 red">
+            <span class="node-label">RED_ZONE</span>
+          </div>
+          <div class="network-node n4">
+            <span class="node-label">SECURITY_LAB</span>
+          </div>
+          <div class="network-node n5 red">
+            <span class="node-label">UNKNOWN</span>
+          </div>
+          <div class="network-node n6">
+            <span class="node-label">ARCHIVE</span>
+          </div>
+          <div class="network-node n7">
+            <span class="node-label">RESEARCH</span>
+          </div>
+          <div class="network-node n8 red">
+            <span class="node-label">DARK_NODE</span>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- **************************************************************** -->
+
+    <section class="section">
+      <div class="panel">
+        <div class="title">// COMMAND CONSOLE</div>
+        <input class="command-search" id="cmdInput" placeholder="TYPE DEMO COMMAND: STATUS / SCAN / HELP">
+        <div class="terminal" id="consoleOutput">
+          NEON-CORE/CONSOLE &gt; READY<br>
+          NEON-CORE/CONSOLE &gt; Type <b>HELP</b> for available demo commands.<br>
+          NEON-CORE/CONSOLE &gt; <span class="cursor"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="analytics">
+      <div class="title">// SENSOR ARRAY</div>
+      <div class="grid4">
+        <div class="panel card">
+          <div class="icon">01</div>
+          <h3>THERMAL SENSOR</h3>
+          <p>Current reading: <b style="color:var(--cyan)">245 K</b></p>
+        </div>
+        <div class="panel card">
+          <div class="icon">02</div>
+          <h3>PRESSURE SENSOR</h3>
+          <p>Current reading: <b style="color:var(--cyan)">1.04 BAR</b></p>
+        </div>
+        <div class="panel card">
+          <div class="icon">03</div>
+          <h3>FLOW SENSOR</h3>
+          <p>Current reading: <b style="color:var(--cyan)">93 L/M</b></p>
+        </div>
+        <div class="panel card">
+          <div class="icon">04</div>
+          <h3>ENERGY SENSOR</h3>
+          <p>Current reading: <b style="color:var(--cyan)">87.4%</b></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="grid2">
+        <div class="panel">
+          <div class="title">TECHNOLOGY LOG</div>
+          <table>
+            <tr>
+              <th>TIME</th>
+              <th>EVENT</th>
+              <th>STATE</th>
+            </tr>
+            <tr>
+              <td>21:41:08</td>
+              <td>CORE SYNCHRONIZED</td>
+              <td class="online">OK</td>
+            </tr>
+            <tr>
+              <td>21:41:14</td>
+              <td>SENSOR ARRAY SCAN</td>
+              <td class="online">OK</td>
+            </tr>
+            <tr>
+              <td>21:41:22</td>
+              <td>NETWORK HANDSHAKE</td>
+              <td class="online">OK</td>
+            </tr>
+            <tr>
+              <td>21:41:39</td>
+              <td>LOAD VARIATION</td>
+              <td class="warning">WATCH</td>
+            </tr>
+          </table>
+        </div>
+    </section>
+
+    <!-- ======================================== -->
+
+    <section class="section" id="analytics">
+      <div class="title">// CONNECTED FILES</div>
+      <div class="grid4">
+        <div class="panel card">
+          <div class="icon">01</div>
+          <h3>CYBER VALT</h3>
+          <p>Current reading: <b style="color:var(--cyan)">245 K</b></p>
+          <button type="button" class="open-report" data-report="1">FILE INTRO</button>
+          <button type="button"><a href=" https://sanjeet21prasad05-bo.github.io/Vault-website/">OPEN CYBER VALT</a></button>
+        </div>
+        <div class="panel card">
+          <div class="icon">02</div>
+          <h3>AGENTS</h3>
+          <p>Current reading: <b style="color:var(--cyan)">1.04 BAR</b></p>
+          <button type="button" class="open-report" data-report="2">FILE INTRO</button>
+          <button type="button"><a
+              href=" https://sanjeet21prasad05-bo.github.io/Agent-Detail-website/">OPEN AGENTS
+              DETAILS</a></button>
+        </div>
+        <div class="panel card">
+          <div class="icon">03</div>
+          <h3>HUNTED FILES</h3>
+          <p>Current reading: <b style="color:var(--cyan)">93 L/M</b></p>
+          <button type="button" class="open-report" data-report="3"> FILE INTRO</button>
+          <button type="button"><a href="https://sanjeet21prasad05-bo.github.io/My-final-hunted-website/">OPEN HUNTED FILES</a></button>
+        </div>
+        <div class="panel card">
+          <div class="icon">04</div>
+          <h3>CRIME REPORTE</h3>
+          <p>Current reading: <b style="color:var(--cyan)">87.4%</b></p>
+          <button type="button" class="open-report" data-report="4"> FILE INTRO</button>
+          <button type="button"><a href="https://sanjeet21prasad05-bo.github.io/Crime-world-/">OPEN CRIME FILES</a></button>
+        </div>
+        <div class="panel card">
+          <div class="icon">05</div>
+          <h3>SUPPORTED SYSTEM</h3>
+          <p>Current reading: <b style="color:var(--cyan)">87.4%</b></p>
+          <button type="button" class="open-report" data-report="5"> FILE INTRO</button>
+          <button type="button"><a href="https://sanjeet21prasad05-bo.github.io/Supported-system/">SUPPORTED SYSTEM </a></button>
+        </div>
+        <div class="panel card">
+          <div class="icon">06</div>
+          <h3>EXPERIMENT REPORT</h3>
+          <p>Current reading: <b style="color:var(--cyan)">87.4%</b></p>
+          <button type="button" class="open-report" data-report="6"> FILE INTRO</button>
+          <button type="button"><a href="https://sanjeet21prasad05-bo.github.io/Experiment-website/">OPEN FULL REPORT</a></button>
+        </div>
+        <div class="panel card">
+          <div class="icon">07</div>
+          <h3>FUNNY MOVEMENT</h3>
+          <p>Current reading: <b style="color:var(--cyan)">87.4%</b></p>
+          <button type="button" class="open-report" data-report="7">JOCKER INTRO</button>
+          <button type="button"><a href="https://sanjeet21prasad05-bo.github.io/Jocker/">OPEN SOME JOCKS</a></button>
+        </div>
+        <div class="panel card">
+          <div class="icon">08</div>
+          <h3>ALIANS</h3>
+          <p>Current reading: <b style="color:var(--cyan)">93 L/M</b></p>
+          <button type="button" class="open-report" data-report="3"> FILE INTRO</button>
+          <button type="button"><a href="https://sanjeet21prasad05-bo.github.io/Alien-website/?utm_source=chatgpt.com">OPEN ALIANS REPORT </a></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================== -->
+
+    <section class="section">
+      <div class="grid2">
+        <div class="panel" id="terminal">
+          <div class="title">// SYSTEM TERMINAL</div>
+          <div class="terminal">
+            NEON-CORE/INIT &gt; BOOT SEQUENCE...<br>
+            NEON-CORE/INIT &gt; SENSOR ARRAY: <b>READY</b><br>
+            NEON-CORE/INIT &gt; CORE MATRIX: <b>ONLINE</b><br>
+            NEON-CORE/INIT &gt; DATA LINK: <b>CONNECTED</b><br>
+            NEON-CORE/INIT &gt; SECURITY: <b>ACTIVE</b><br>
+            NEON-CORE/INIT &gt; ANALYTICS: <b>RUNNING</b><br>
+            NEON-CORE/INIT &gt; <span class="cursor"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="panel" style="text-align:center;padding:30px">
+        <div class="title">TECHNOLOGY INTERFACE</div>
+        <h2 style="color:var(--cyan);letter-spacing:4px">SYSTEM READY // ALL MODULES NOMINAL</h2>
+        <p style="font-size:10px;color:#4e7f80">This is a fictional UI concept created from the visual language of the
+          supplied reference information.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <span>NEON CORE // TECHNOLOGY INTERFACE</span>
+    <span>CONTROL CODE: 9142425</span>
+    <span>STATUS: SYSTEM NOMINAL</span>
+  </footer>
+
+
+  <div class="report-modal" id="reportModal" role="dialog" aria-modal="true" aria-labelledby="reportTitle"
+    aria-hidden="true">
+    <div class="report-dialog">
+      <button class="report-close" id="reportClose" type="button" aria-label="Close report">✕</button>
+      <div class="report-kicker" id="reportKicker">// CONNECTED FILE / 01</div>
+      <h2 id="reportTitle">CITY REPORT</h2>
+      <p id="reportDescription"></p>
+      <div class="report-details">
+        <div class="report-detail">CURRENT READING<strong id="reportReading"></strong></div>
+        <div class="report-detail">NODE STATUS<strong id="reportStatus"></strong></div>
+        <div class="report-detail">ACCESS LEVEL<strong>AUTHORIZED</strong></div>
+        <div class="report-detail">DATA SOURCE<strong>LOCAL DEMO</strong></div>
+      </div>
+      <div class="report-footnote">DEMO INTERFACE — readings and report details are illustrative, not live sensor data.
+      </div>
+    </div>
+  </div>
+
+
+  <script>
+
+    /* ================= LOADING ================= */
+
+    window.addEventListener(
+      "load",
+      function () {
+
+        setTimeout(function () {
+
+          document.getElementById(
+            "loading"
+          ).style.display = "none";
+
+        }, 3200);
+
+      });
+
+
+    function login() {
+      const u = document.getElementById('user').value.trim();
+      const p = document.getElementById('pass').value;
+      const e = document.getElementById('err');
+      if (u === 'Agent dharma' && p === '') {
+        sessionStorage.setItem('nexusLogin', '1');
+        openApp();
+      } else {
+        e.textContent = 'ACCESS DENIED // INVALID CREDENTIALS';
+      }
+    }
+
+    function openApp() {
+      document.getElementById('login').style.display = 'none';
+    }
+    function logout() {
+      // End this tab's login session and return to the full-screen login panel.
+      sessionStorage.removeItem('nexusLogin');
+
+      const loginScreen = document.getElementById('login');
+      const username = document.getElementById('user');
+      const password = document.getElementById('pass');
+      const errorMessage = document.getElementById('err');
+
+      username.value = '';
+      password.value = '';
+      errorMessage.textContent = '';
+      loginScreen.style.display = 'grid';
+      username.focus();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    if (sessionStorage.getItem('nexusLogin') === '1') openApp();
+    function showModal(t, p) {
+      document.getElementById('modalTitle').textContent = t;
+      document.getElementById('modalText').textContent = p;
+      document.getElementById('modal').style.display = 'grid';
+    }
+    function closeModal() { document.getElementById('modal').style.display = 'none' }
+    document.getElementById('modal').addEventListener('click', e => { if (e.target.id === 'modal') closeModal() });
+    function updateClock() { document.getElementById('clock').textContent = new Date().toLocaleTimeString() }
+    setInterval(updateClock, 1000); updateClock();
+    document.addEventListener('keydown', e => { if (e.key === 'Enter' && document.getElementById('login').style.display !== 'none') login() });
+
+
+
+
+    // CONNECTED FILES: open the matching report in a modal.
+    const reportData = {
+      1: { title: "CRIME REPORT", reading: "245 K", status: "ONLINE", description: "Urban sensor network is reporting stable activity. Traffic, infrastructure and city-node readings are within the fictional system's normal range." },
+      2: { title: "CYBER VALT", reading: "1.04 BAR", status: "ONLINE", description: "Hospital environmental monitoring is connected. Pressure readings are stable and all simulated monitoring channels are responding." },
+      3: { title: "AGENTS DETAILS", reading: "93 L/M", status: "MONITORING", description: "Forest monitoring stations have detected normal airflow with a few low-priority movement signals near the perimeter." },
+      4: { title: "EDUCATION REPORT", reading: "87.4%", status: "ONLINE", description: "Education network analytics are available. Connected campus nodes are responding and the overall simulated network score is 87.4%." },
+      5: { title: "INDUSTRIAL REPORT", reading: "87.4%", status: "MONITORING", description: "Industrial telemetry is connected. Production-line sensors and power monitoring nodes are responding in this demo interface." },
+      6: { title: "POLLUTION REPORT", reading: "87.4%", status: "WATCH", description: "Environmental readings are available for the demo. Review air-quality indicators and local sensor status in the report summary." },
+      7: { title: "JOCKS", reading: "87.4%", status: "ONLINE", description: "This general report contains miscellaneous system events, connected-node information and the latest fictional status summary." }
+    };
+    const reportModal = document.getElementById("reportModal");
+    const reportClose = document.getElementById("reportClose");
+    let lastReportButton = null;
+
+    function openReport(id, button) {
+      const report = reportData[id];
+      if (!report) return;
+      lastReportButton = button;
+      document.getElementById("reportKicker").textContent =
+        "// CONNECTED FILE / " + String(id).padStart(2, "0");
+      document.getElementById("reportTitle").textContent = report.title;
+      document.getElementById("reportDescription").textContent = report.description;
+      document.getElementById("reportReading").textContent = report.reading;
+      document.getElementById("reportStatus").textContent = report.status;
+      reportModal.classList.add("is-open");
+      reportModal.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+      reportClose.focus();
+    }
+
+    function closeReport() {
+      reportModal.classList.remove("is-open");
+      reportModal.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+      if (lastReportButton) lastReportButton.focus();
+    }
+
+    document.querySelectorAll(".open-report").forEach(button => {
+      button.addEventListener("click", () => openReport(button.dataset.report, button));
+    });
+    reportClose.addEventListener("click", closeReport);
+    reportModal.addEventListener("click", event => {
+      if (event.target === reportModal) closeReport();
+    });
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && reportModal.classList.contains("is-open")) closeReport();
+    });
+
+    function updateClock() {
+      const d = new Date();
+      document.getElementById("clock").textContent =
+        [d.getHours(), d.getMinutes(), d.getSeconds()].map(x => String(x).padStart(2, "0")).join(":");
+    }
+    setInterval(updateClock, 1000); updateClock();
+
+    let value = 245;
+    setInterval(() => {
+      value += Math.floor(Math.random() * 7) - 3;
+      if (value < 230) value = 230; if (value > 260) value = 260;
+      document.getElementById("coreValue").textContent = value;
+    }, 1200);
+
+    const cmdInput = document.getElementById("cmdInput");
+    const consoleOutput = document.getElementById("consoleOutput");
+    if (cmdInput) {
+      cmdInput.addEventListener("keydown", function (e) {
+        if (e.key !== "Enter") return;
+        const cmd = this.value.trim().toLowerCase();
+        let response = "";
+        if (cmd === "help") {
+          response = "AVAILABLE: STATUS / SCAN / SYSTEM / CLEAR / HELP";
+        } else if (cmd === "status") {
+          response = "ALL MODULES NOMINAL // CORE 245K // POWER 87.4% // LINK 99.2%";
+        } else if (cmd === "scan") {
+          response = "SCAN COMPLETE // 05 FICTIONAL NODES DETECTED // 0 CRITICAL EVENTS";
+        } else if (cmd === "system") {
+          response = "NEON CORE // CONTROL NODE 09 // ANALYTICS ONLINE // SECURITY ACTIVE";
+        } else if (cmd === "clear") {
+          consoleOutput.innerHTML = "NEON-CORE/CONSOLE &gt; BUFFER CLEARED<br>";
+          this.value = "";
+          return;
+        } else if (cmd) {
+          response = "UNKNOWN COMMAND // TYPE HELP";
+        }
+        consoleOutput.innerHTML += "NEON-CORE/CONSOLE &gt; " + this.value.toUpperCase() + "<br>";
+        consoleOutput.innerHTML += "NEON-CORE/CONSOLE &gt; " + response + "<br><span class='cursor'></span>";
+        this.value = "";
+      });
+    }
+
+  </script>
+</body>
+
+</html>
